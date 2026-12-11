@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Buat ikon</title>
+<p>Pilih logo (PNG/JPG), lalu unduh tiga ikon dan taruh di folder <code>icons/</code>.</p>
+<input type="file" id="f" accept="image/*"><div id="o"></div>
+<script>
+f.onchange=()=>{const im=new Image();im.onload=()=>{o.innerHTML='';[['icon-192.png',192,0.1],['icon-512.png',512,0.1],['maskable-512.png',512,0.22]].forEach(([n,s,pad])=>{const c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,s,s);const m=s*pad,r=Math.min((s-2*m)/im.width,(s-2*m)/im.height);g.drawImage(im,(s-im.width*r)/2,(s-im.height*r)/2,im.width*r,im.height*r);const a=document.createElement('a');a.download=n;a.href=c.toDataURL('image/png');a.textContent='Unduh '+n;a.style.display='block';o.append(c,a);c.style.width='96px';});};im.src=URL.createObjectURL(f.files[0]);};
+</script>

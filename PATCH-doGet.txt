@@ -1,0 +1,9 @@
+Ganti fungsi doGet() di Kode.gs (Kode.txt) dengan versi ini, lalu Deploy > Kelola deployment > Edit > Versi baru > Deploy.
+Tanpa baris setXFrameOptionsMode, Google memblokir halaman saat dibuka di dalam PWA (layar kosong / "refused to connect").
+
+function doGet() {
+  return HtmlService.createTemplateFromFile('Index').evaluate()
+    .setTitle(APP.title)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
